@@ -1,0 +1,183 @@
+-- Gui to Lua
+-- Version: 3.2
+
+-- Instances:
+
+local ShopGui = Instance.new("ScreenGui")
+local ShopFrame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local ExitButton = Instance.new("TextButton")
+local UICorner_2 = Instance.new("UICorner")
+local ImageLabel = Instance.new("ImageLabel")
+local UICorner_3 = Instance.new("UICorner")
+local AutoFishButton = Instance.new("TextButton")
+local UICorner_4 = Instance.new("UICorner")
+local TextLabel = Instance.new("TextLabel")
+local UICorner_5 = Instance.new("UICorner")
+local AutoSellAllButton = Instance.new("TextButton")
+local UICorner_6 = Instance.new("UICorner")
+local TextLabel_2 = Instance.new("TextLabel")
+local UICorner_7 = Instance.new("UICorner")
+local AutoBestButton = Instance.new("TextButton")
+local UICorner_8 = Instance.new("UICorner")
+local TextLabel_3 = Instance.new("TextLabel")
+local UICorner_9 = Instance.new("UICorner")
+
+--Properties:
+
+ShopGui.Name = "ShopGui"
+ShopGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ShopGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+ShopFrame.Name = "ShopFrame"
+ShopFrame.Parent = ShopGui
+ShopFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ShopFrame.BackgroundTransparency = 0.300
+ShopFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ShopFrame.BorderSizePixel = 0
+ShopFrame.Position = UDim2.new(0.377524137, 1, 0.397225738, 13)
+ShopFrame.Size = UDim2.new(0, 236, 0, 295)
+
+UICorner.Parent = ShopFrame
+
+ExitButton.Name = "ExitButton"
+ExitButton.Parent = ShopFrame
+ExitButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ExitButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ExitButton.BorderSizePixel = 0
+ExitButton.Position = UDim2.new(0.0423728824, 0, 0.0412978344, 0)
+ExitButton.Size = UDim2.new(0, 215, 0, 55)
+ExitButton.Font = Enum.Font.SourceSans
+ExitButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+ExitButton.TextSize = 14.000
+
+UICorner_2.Parent = ExitButton
+
+ImageLabel.Parent = ExitButton
+ImageLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ImageLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ImageLabel.BorderSizePixel = 0
+ImageLabel.Size = UDim2.new(0, 215, 0, 55)
+ImageLabel.Image = "rbxassetid://1198941519"
+
+UICorner_3.Parent = ImageLabel
+
+AutoFishButton.Name = "AutoFishButton"
+AutoFishButton.Parent = ShopFrame
+AutoFishButton.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+AutoFishButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AutoFishButton.BorderSizePixel = 0
+AutoFishButton.Position = UDim2.new(0.758474588, 0, 0.308474571, 0)
+AutoFishButton.Size = UDim2.new(0, 45, 0, 39)
+AutoFishButton.Font = Enum.Font.SourceSans
+AutoFishButton.Text = ""
+AutoFishButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+AutoFishButton.TextSize = 14.000
+AutoFishButton.MouseButton1Down:connect(function()
+	while wait() do
+		local args = {
+			"Caught",
+			2
+		}
+		game:GetService("ReplicatedStorage"):WaitForChild("RemoteHandler"):WaitForChild("Fishing"):FireServer(unpack(args))
+	end
+end)
+
+UICorner_4.Parent = AutoFishButton
+
+TextLabel.Parent = AutoFishButton
+TextLabel.BackgroundColor3 = Color3.fromRGB(85, 255, 255)
+TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Position = UDim2.new(-3.78408599, 0, -0.0248585232, 0)
+TextLabel.Size = UDim2.new(0, 160, 0, 39)
+TextLabel.Font = Enum.Font.Unknown
+TextLabel.Text = "AutoFish"
+TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextSize = 27.000
+
+UICorner_5.Parent = TextLabel
+
+AutoSellAllButton.Name = "AutoSellAllButton"
+AutoSellAllButton.Parent = ShopFrame
+AutoSellAllButton.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+AutoSellAllButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AutoSellAllButton.BorderSizePixel = 0
+AutoSellAllButton.Position = UDim2.new(0.758474588, 0, 0.74237287, 0)
+AutoSellAllButton.Size = UDim2.new(0, 45, 0, 39)
+AutoSellAllButton.Font = Enum.Font.SourceSans
+AutoSellAllButton.Text = ""
+AutoSellAllButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+AutoSellAllButton.TextSize = 14.000
+AutoSellAllButton.MouseButton1Down:connect(function()
+	while wait(38) do
+		local args = {
+			{
+				Rare = true,
+				Legendary = true,
+				Secret = true,
+				Godly = true,
+				Epic = true,
+				Mythic = true,
+				Uncommon = true,
+				Divine = true
+			}
+		}
+		game:GetService("ReplicatedStorage"):WaitForChild("RemoteHandler"):WaitForChild("SellMultiple"):FireServer(unpack(args))
+	end
+end)
+
+UICorner_6.Parent = AutoSellAllButton
+
+TextLabel_2.Parent = AutoSellAllButton
+TextLabel_2.BackgroundColor3 = Color3.fromRGB(85, 255, 255)
+TextLabel_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_2.BorderSizePixel = 0
+TextLabel_2.Position = UDim2.new(-3.78408599, 0, -0.00121757307, 0)
+TextLabel_2.Size = UDim2.new(0, 160, 0, 39)
+TextLabel_2.Font = Enum.Font.Unknown
+TextLabel_2.Text = "AutoSellAll"
+TextLabel_2.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_2.TextSize = 27.000
+
+UICorner_7.Parent = TextLabel_2
+
+AutoBestButton.Name = "AutoBestButton"
+AutoBestButton.Parent = ShopFrame
+AutoBestButton.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+AutoBestButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AutoBestButton.BorderSizePixel = 0
+AutoBestButton.Position = UDim2.new(0.758474588, 0, 0.52203387, 0)
+AutoBestButton.Size = UDim2.new(0, 45, 0, 39)
+AutoBestButton.Font = Enum.Font.SourceSans
+AutoBestButton.Text = ""
+AutoBestButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+AutoBestButton.TextSize = 14.000
+AutoBestButton.MouseButton1Down:connect(function()
+	while wait(37) do
+		local args = {
+			"EquipBest",
+			"String",
+			"String"
+		}
+		game:GetService("ReplicatedStorage"):WaitForChild("RemoteHandler"):WaitForChild("Plot"):FireServer(unpack(args))
+	end
+end)
+
+-- script:
+
+
+UICorner_8.Parent = AutoBestButton
+
+TextLabel_3.Parent = AutoBestButton
+TextLabel_3.BackgroundColor3 = Color3.fromRGB(85, 255, 255)
+TextLabel_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_3.BorderSizePixel = 0
+TextLabel_3.Position = UDim2.new(-3.78408599, 0, -0.0164278466, 0)
+TextLabel_3.Size = UDim2.new(0, 160, 0, 39)
+TextLabel_3.Font = Enum.Font.Unknown
+TextLabel_3.Text = "AutoBest"
+TextLabel_3.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_3.TextSize = 27.000
+
+UICorner_9.Parent = TextLabel_3
